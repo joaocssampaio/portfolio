@@ -1,0 +1,92 @@
+/* 2000s Retro OS Aesthetic */
+:root {
+    --win-bg: #d4d0c8;
+    --win-border-light: #fff;
+    --win-border-dark: #808080;
+    --win-blue: #000080;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "MS Sans Serif", "Courier New", Tahoma, sans-serif;
+}
+
+body {
+    /* Changed to a deep space/night sky gradient background */
+    background: linear-gradient(to bottom, #020111 60%, #050926 100%);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Navigation Bar */
+.navbar {
+    background-color: var(--win-bg);
+    border-bottom: 2px solid var(--win-border-dark);
+    display: flex;
+    padding: 4px;
+    gap: 10px;
+    z-index: 10;
+    box-shadow: inset 1px 1px 0px var(--win-border-light);
+}
+
+.nav-item {
+    padding: 4px 12px;
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: #e6e6e6;
+    border-top: 2px solid var(--win-border-light);
+    border-left: 2px solid var(--win-border-light);
+    border-right: 2px solid var(--win-border-dark);
+    border-bottom: 2px solid var(--win-border-dark);
+    cursor: pointer;
+}
+
+/* Main Container */
+.container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 3D Canvas Background */
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Text Overlay Frame */
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    pointer-events: none; /* Allows interacting with the 3D model if needed */
+    
+    /* WordArt / Early Web styled text */
+    font-size: 4rem;
+    font-weight: bolder;
+    font-family: Comic Sans MS;
+    color: #ffcc00;
+    text-shadow: 
+        3px 3px 0px #ff0000, 
+        6px 6px 0px #000000;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos - João Carlos Sampaio</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* PAGE CONTAINER SETUP */
+        .page-container {
+            max-width: 800px; /* Limits overall width so text lines remain readable */
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            height: calc(100vh - 40px);
+            overflow-y: auto; /* Allows smooth scrolling through your projects stack */
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Snug vertical spacing between windows */
+        }
+
+        /* 2000s OS Window Component Style */
+        .window {
+            background-color: var(--win-bg);
+            border: 2px solid;
+            border-top-color: var(--win-border-light);
+            border-left-color: var(--win-border-light);
+            border-right-color: var(--win-border-dark);
+            border-bottom-color: var(--win-border-dark);
+            box-shadow: inset 1px 1px 0px #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Classic Blue Window Title Bar */
+        .window-title {
+            background-color: var(--win-blue);
+            color: white;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-close-btn {
+            background-color: var(--win-bg);
+            border: 1px solid;
+            border-top-color: var(--win-border-light);
+            border-left-color: var(--win-border-light);
+            border-right-color: var(--win-border-dark);
+            border-bottom-color: var(--win-border-dark);
+            width: 16px;
+            height: 14px;
+            font-size: 9px;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* PANEL SPLIT LAYOUT (Photo Left, Text Right) */
+        .panel-body {
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr; /* Stacked on mobile screens */
+            gap: 15px; /* Snug distance between photo frame and text box */
+            align-items: start;
+        }
+
+        @media (min-width: 600px) {
+            .panel-body {
+                /* Photo column stays locked at a sharp 135px wide. 
+                   Text area takes up all remaining room dynamically. */
+                grid-template-columns: 135px 1fr; 
+            }
+        }
+
+        /* 3x4 Forced Aspect Ratio Photo Frame */
+        .project-photo-frame {
+            border: 2px solid;
+            border-top-color: var(--win-border-dark);
+            border-left-color: var(--win-border-dark);
+            border-right-color: var(--win-border-light);
+            border-bottom-color: var(--win-border-light);
+            background-color: #fff;
+            width: 100%;
+            aspect-ratio: 3 / 4; /* Hard-locked 3:4 portrait constraints */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .project-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Text Content Area Formatting */
+        .project-text {
+            font-size: 14px;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        .project-text h2 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-item">Início</a>
+        <a href="sobre.html" class="nav-item">Sobre</a>
+        <a href="projetos.html" class="nav-item" style="background-color: #e6e6e6; border-top: 2px solid var(--win-border-dark); border-left: 2px solid var(--win-border-dark); border-right: 2px solid var(--win-border-light); border-bottom: 2px solid var(--win-border-light);">Projetos</a>
+    </nav>
+
+    <div class="page-container">
+        
+        <div class="window">
+            <div class="window-title">
+                <span>projeto_01.exe</span>
+                <div class="window-close-btn">X</div>
+            </div>
+            <div class="panel-body">
+                <div class="project-photo-frame">
+                    <img src="project1.jpg" alt="Projeto 1">
+                </div>
+                <div class="project-text">
+                    <h2>Nome do Projeto 1</h2>
+                    <p>Descrição detalhada do seu primeiro projeto aqui. Explique o que foi feito, as ferramentas utilizadas e o resultado alcançado dentro desta interface clássica.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-title">
+                <span>projeto_02.exe</span>
+                <div class="window-close-btn">X</div>
+            </div>
+            <div class="panel-body">
+                <div class="project-photo-frame">
+                    <img src="project2.jpg" alt="Projeto 2">
+                </div>
+                <div class="project-text">
+                    <h2>Nome do Projeto 2</h2>
+                    <p>Escreva um resumo objetivo sobre as metas superadas neste segundo painel. O alinhamento permanece limpo e colado nas margens laterais da foto.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-title">
+                <span>projeto_03.exe</span>
+                <div class="window-close-btn">X</div>
+            </div>
+            <div class="panel-body">
+                <div class="project-photo-frame">
+                    <img src="project3.jpg" alt="Projeto 3">
+                </div>
+                <div class="project-text">
+                    <h2>Nome do Projeto 3</h2>
+                    <p>Adicione as especificações técnicas ou links de repositórios deste ambiente de trabalho. Ideal para manter uma apresentação uniforme.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-title">
+                <span>projeto_04.exe</span>
+                <div class="window-close-btn">X</div>
+            </div>
+            <div class="panel-body">
+                <div class="project-photo-frame">
+                    <img src="project4.jpg" alt="Projeto 4">
+                </div>
+                <div class="project-text">
+                    <h2>Nome do Projeto 4</h2>
+                    <p>O quarto e último bloco de registro. O container da página gerencia automaticamente a rolagem vertical sem quebrar a proporção das imagens.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
